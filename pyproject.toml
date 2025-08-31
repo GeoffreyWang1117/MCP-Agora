@@ -1,0 +1,201 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-agora"
+version = "0.1.0"
+description = "MCP-powered AI Research Assistant for paper reproduction and knowledge synthesis"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+    { name = "Geoffrey Wang", email = "geoffrey.wang1117@gmail.com" },
+]
+maintainers = [
+    { name = "Geoffrey Wang", email = "geoffrey.wang1117@gmail.com" },
+]
+keywords = [
+    "ai", "research", "mcp", "crewai", "langgraph", "rag", "knowledge-graph",
+    "paper-reproduction", "multi-agent", "llm", "vector-database"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Researchers",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+dependencies = [
+    # Core Multi-Agent Framework
+    "crewai>=0.102.0",
+    "langgraph>=0.6.0",
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-anthropic>=0.2.0",
+    
+    # Vector Databases
+    "chromadb>=0.6.0",
+    "qdrant-client>=1.11.0",
+    "weaviate-client>=4.8.0",
+    
+    # Caching and Performance
+    "redis>=5.2.0",
+    "aioredis>=2.0.1",
+    
+    # Web Framework
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "streamlit>=1.40.0",
+    
+    # Document Processing
+    "pypdf>=5.1.0",
+    "pymupdf>=1.24.0",
+    "python-docx>=1.1.0",
+    "unstructured>=0.16.0",
+    
+    # ML and NLP
+    "sentence-transformers>=3.3.0",
+    "transformers>=4.46.0",
+    "torch>=2.5.0",
+    "numpy>=2.1.0",
+    "pandas>=2.2.0",
+    
+    # Graph and Visualization
+    "networkx>=3.4.0",
+    "plotly>=5.24.0",
+    "graphviz>=0.20.0",
+    
+    # Utilities
+    "pydantic>=2.10.0",
+    "python-dotenv>=1.0.0",
+    "aiofiles>=24.1.0",
+    "httpx>=0.27.0",
+    "tenacity>=9.0.0",
+    "rich>=13.9.0",
+    
+    # Testing and Development
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "black>=24.10.0",
+    "isort>=5.13.0",
+    "mypy>=1.13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "black>=24.10.0",
+    "isort>=5.13.0",
+    "mypy>=1.13.0",
+    "pre-commit>=4.0.0",
+]
+
+docs = [
+    "mkdocs>=1.6.0",
+    "mkdocs-material>=9.5.0",
+    "mkdocs-mermaid2-plugin>=1.1.0",
+]
+
+all = [
+    "mcp-agora[dev,docs]"
+]
+
+[project.urls]
+Homepage = "https://github.com/GeoffreyWang1117/MCP-Agora"
+Repository = "https://github.com/GeoffreyWang1117/MCP-Agora.git"
+Documentation = "https://github.com/GeoffreyWang1117/MCP-Agora#readme"
+"Bug Tracker" = "https://github.com/GeoffreyWang1117/MCP-Agora/issues"
+
+[project.scripts]
+mcp-agora = "mcp_agora.cli:main"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/mcp_agora",
+    "/README.md",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp_agora"]
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+known_first_party = ["mcp_agora"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov=mcp_agora",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-report=xml",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+
+[tool.coverage.run]
+source = ["mcp_agora"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__init__.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
